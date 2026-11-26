@@ -3,7 +3,17 @@
     {% capture entry_has_content %}{% include cv/has_content.liquid entry=entry %}{% endcapture %}
     {% assign entry_has_content = entry_has_content | strip %}
     {% if entry_has_content == 'true' %}
-      {% include cv/entry.liquid entry=entry title=entry.studyType organization=entry.institution subtitle=entry.area courses=entry.courses highlights=entry.highlights %}
+      {% capture degree_heading -%}
+        {%- if entry.studyType and entry.area -%}
+          {{ entry.studyType }}, {{ entry.area }}
+        {%- elsif entry.studyType -%}
+          {{ entry.studyType }}
+        {%- elsif entry.area -%}
+          {{ entry.area }}
+        {%- endif -%}
+      {%- endcapture %}
+      {% assign degree_heading = degree_heading | strip %}
+      {% include cv/entry.liquid entry=entry title=degree_heading organization=entry.institution subtitle='' courses=entry.courses highlights=entry.highlights %}
     {% endif %}
   {% endfor %}
 </div>

@@ -114,8 +114,8 @@
   .navbar-brand {
     color: var(--global-text-color);
     font-weight: 600;
-    font-size: 1.15rem;
-    letter-spacing: -0.01em;
+    font-size: 1.02rem;
+    letter-spacing: -0.015em;
 
     &:hover {
       color: var(--global-theme-color);
@@ -124,7 +124,7 @@
 
   .navbar-nav .nav-item .nav-link {
     color: var(--global-text-color-light);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 500;
     padding: 0.4rem 0.65rem;
     position: relative;

@@ -1,0 +1,16 @@
+<div class="cv-kv-list">
+  {% for entry in entries %}
+    {% if entry.name or entry.keywords %}
+      <div class="cv-kv-row">
+        <div class="cv-kv-label">{{ entry.name }}</div>
+        <div class="cv-kv-value">
+          {% if entry.keywords.first %}
+            {{ entry.keywords | join: ', ' }}
+          {% else %}
+            {{ entry.keywords }}
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>

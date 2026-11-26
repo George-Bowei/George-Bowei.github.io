@@ -78,13 +78,20 @@
 {%- assign organization = organization | strip -%}
 
 {%- capture subtitle -%}
-  {%- if include.subtitle -%}{{ include.subtitle }}{%- elsif entry.area -%}{{ entry.area }}{%- endif -%}
+  {%- if include.subtitle == '' -%}
+  {%- elsif include.subtitle -%}
+    {{ include.subtitle }}
+  {%- elsif entry.area -%}
+    {{ entry.area }}
+  {%- endif -%}
 {%- endcapture -%}
 {%- assign subtitle = subtitle | strip -%}
+
 {%- capture location -%}
   {%- if include.location -%}{{ include.location }}{%- elsif entry.location -%}{{ entry.location }}{%- endif -%}
 {%- endcapture -%}
 {%- assign location = location | strip -%}
+
 {%- capture summary -%}
   {%- if include.summary -%}
     {{ include.summary }}
@@ -107,43 +114,43 @@
 {%- assign entry_url = include.url | default: entry.url -%}
 
 <article class="cv-entry">
-  <div class="cv-entry-meta">
-    {% if date_label != '' %}
-      <div class="cv-entry-date">
-        <span class="badge cv-date-badge font-weight-bold text-uppercase align-middle">{{ date_label }}</span>
-      </div>
-    {% endif %}
-    {% if location != '' %}
-      <div class="cv-entry-location">
-        <i class="fa-solid fa-location-dot iconlocation" aria-hidden="true"></i>
-        <span>{{ location }}</span>
-      </div>
-    {% endif %}
-  </div>
-
-  <div class="cv-entry-main">
+  <div class="cv-entry-header">
     {% if entry_title != '' %}
       <h4 class="cv-entry-title">
         {% if entry_url %}<a href="{{ entry_url }}">{{ entry_title }}</a>{% else %}{{ entry_title }}{% endif %}
       </h4>
     {% endif %}
-    {% if organization != '' %}<div class="cv-entry-organization">{{ organization }}</div>{% endif %}
-    {% if subtitle != '' %}<div class="cv-entry-subtitle">{{ subtitle }}</div>{% endif %}
-    {% if authors %}
-      <div class="cv-entry-authors">
-        <strong>Authors:</strong> {{ authors | join: ', ' }}
-      </div>
-    {% endif %}
-    {% if summary != '' %}
-      <div class="cv-entry-summary{% if include.summary_italic %} cv-entry-summary--italic{% endif %}">
-        {{ summary | markdownify | remove: '<p>' | remove: '</p>' }}
-      </div>
-    {% endif %}
-    {% if highlights_count > 0 or courses_count > 0 %}
-      <ul class="cv-entry-highlights">
-        {% for item in courses %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
-        {% for item in highlights %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
-      </ul>
+    {% if date_label != '' %}
+      <span class="cv-entry-date">{{ date_label }}</span>
     {% endif %}
   </div>
+
+  {% if organization != '' or location != '' %}
+    <div class="cv-entry-subrow">
+      {% if organization != '' %}<span class="cv-entry-organization">{{ organization }}</span>{% endif %}
+      {% if organization != '' and location != '' %}<span class="cv-entry-sep" aria-hidden="true">·</span>{% endif %}
+      {% if location != '' %}<span class="cv-entry-location">{{ location }}</span>{% endif %}
+    </div>
+  {% endif %}
+
+  {% if subtitle != '' %}<div class="cv-entry-subtitle">{{ subtitle }}</div>{% endif %}
+
+  {% if authors %}
+    <div class="cv-entry-authors">
+      <strong>Authors:</strong> {{ authors | join: ', ' }}
+    </div>
+  {% endif %}
+
+  {% if summary != '' %}
+    <div class="cv-entry-summary{% if include.summary_italic %} cv-entry-summary--italic{% endif %}">
+      {{ summary | markdownify | remove: '<p>' | remove: '</p>' }}
+    </div>
+  {% endif %}
+
+  {% if highlights_count > 0 or courses_count > 0 %}
+    <ul class="cv-entry-highlights">
+      {% for item in courses %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+      {% for item in highlights %}<li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+    </ul>
+  {% endif %}
 </article>

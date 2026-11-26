@@ -1,18 +1,17 @@
 /*******************************************************************************
- * Typography styles: Formal academic serif headings + clean humanist body
+ * Typography styles: Unified, crisp formal academic sans-serif (Inter)
  ******************************************************************************/
 
 :root {
-  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 1.02rem;
-  line-height: 1.72;
-  letter-spacing: 0.005em;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  letter-spacing: -0.004em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -35,28 +34,29 @@ strong {
 h1,
 h2,
 h3,
+h4,
 .post-title,
 .navbar-brand {
-  font-family: var(--font-serif);
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 .post-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1.15rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--global-divider-color);
 
   .post-title {
-    font-size: 2.15rem;
+    font-size: 1.85rem;
     font-weight: 600;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
   }
 
   .desc,
   .post-description {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 0.96rem;
     font-weight: 400;
     color: var(--global-text-color-light);
     line-height: 1.5;
@@ -64,28 +64,29 @@ h3,
 }
 
 article h2 {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  margin-top: 2.1rem;
-  margin-bottom: 0.85rem;
+  letter-spacing: -0.015em;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--global-divider-color);
 }
 
 article h3 {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  margin-top: 1.5rem;
-  margin-bottom: 0.6rem;
+  margin-top: 1.4rem;
+  margin-bottom: 0.55rem;
 }
 
 article p {
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
 }
 
 article ul:not(.bibliography):not(.list-group):not(.cv-entry-highlights):not(.task-list) {
-  padding-inline-start: 1.3rem;
-  margin-bottom: 1.25rem;
+  padding-inline-start: 1.25rem;
+  margin-bottom: 1.15rem;
 
   li {
     margin-bottom: 0.35rem;
@@ -101,8 +102,8 @@ hr {
 table:not(.table) {
   td,
   th {
-    font-size: 0.98rem;
-    padding: 0.5rem 1rem 0.5rem 0;
+    font-size: 0.92rem;
+    padding: 0.45rem 1rem 0.45rem 0;
     border-top: 1px solid var(--global-divider-color);
   }
 
@@ -127,6 +128,19 @@ table.table a {
   }
 }
 
+/* Sidebar TOC refinement (CV page) */
+#toc-sidebar .toc-link {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  padding: 0.24rem 0.25rem 0.24rem 0.65rem;
+  color: var(--global-text-color-light);
+}
+
+#toc-sidebar .toc-link.is-active-link {
+  color: var(--global-theme-color);
+  font-weight: 600;
+}
+
 .table-dark {
   background-color: transparent;
   &.table-bordered {
@@ -139,8 +153,8 @@ blockquote {
   border-left: 3px solid var(--global-theme-color);
   border-radius: 0 4px 4px 0;
   margin: 1.5em 0;
-  padding: 0.9rem 1.2rem;
-  font-size: 1.05rem;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.98rem;
 
   p {
     margin-bottom: 0;

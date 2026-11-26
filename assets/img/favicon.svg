@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GZ">
+  <rect width="64" height="64" rx="12" fill="#1b4d3e"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#a8cbbd" stroke-opacity="0.38" stroke-width="1.5"/>
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    fill="#fafaf8"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="27"
+    font-weight="600"
+    letter-spacing="1"
+  >GZ</text>
+</svg>

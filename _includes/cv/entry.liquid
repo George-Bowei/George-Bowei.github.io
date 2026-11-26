@@ -14,13 +14,27 @@
 {%- assign point_date = point_date | strip -%}
 
 {%- if start_date != '' -%}
-  {%- assign date_start_year = start_date | split: '-' | first -%}
+  {%- assign start_parts = start_date | split: '-' -%}
+  {%- assign date_start_year = start_parts[0] -%}
+  {%- assign date_start_month = start_parts[1] -%}
   {%- if end_date != '' -%}
-    {%- assign date_end_year = end_date | split: '-' | first -%}
+    {%- assign end_parts = end_date | split: '-' -%}
+    {%- assign date_end_year = end_parts[0] -%}
+    {%- assign date_end_month = end_parts[1] -%}
+    {%- if date_start_year == date_end_year -%}
+      {%- if date_start_month and date_end_month and date_start_month != date_end_month -%}
+        {%- capture date_label -%}{{ date_start_year }}.{{ date_start_month }} – {{ date_end_month }}{%- endcapture -%}
+      {%- elsif date_start_month -%}
+        {%- capture date_label -%}{{ date_start_year }}.{{ date_start_month }}{%- endcapture -%}
+      {%- else -%}
+        {%- assign date_label = date_start_year -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- capture date_label -%}{{ date_start_year }} – {{ date_end_year }}{%- endcapture -%}
+    {%- endif -%}
   {%- else -%}
-    {%- assign date_end_year = 'Present' -%}
+    {%- capture date_label -%}{{ date_start_year }} – Present{%- endcapture -%}
   {%- endif -%}
-  {%- capture date_label -%}{{ date_start_year }} - {{ date_end_year }}{%- endcapture -%}
 {%- elsif point_date != '' -%}
   {%- assign date_label = point_date | split: '-' | first -%}
 {%- endif -%}
@@ -94,9 +108,9 @@
 
 <article class="cv-entry">
   <div class="cv-entry-meta">
-    {% if date_label %}
+    {% if date_label != '' %}
       <div class="cv-entry-date">
-        <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle">{{ date_label }}</span>
+        <span class="badge cv-date-badge font-weight-bold text-uppercase align-middle">{{ date_label }}</span>
       </div>
     {% endif %}
     {% if location != '' %}

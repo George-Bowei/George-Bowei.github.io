@@ -5,7 +5,6 @@ permalink: /projects/
 description: Selected projects in aquatic animal biology, food science, and field botany.
 nav: true
 nav_order: 3
-display_categories: [research]
 horizontal: false
 ---
 

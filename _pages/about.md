@@ -37,6 +37,6 @@ My previous research spans aquatic animal behaviour, enzymatic hydrolysis and pr
 ## Explore
 
 - [Research projects](/projects/)
-- [Publication](/publications/)
+- [Publications](/publications/)
 - [Curriculum vitae](/cv/)
 - [GitHub profile](https://github.com/George-Bowei)

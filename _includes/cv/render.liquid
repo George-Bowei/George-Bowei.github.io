@@ -58,21 +58,15 @@
         {% assign experience = cv.sections.Experience | default: empty_array %}
         {% assign volunteer = cv.sections.Volunteer | default: empty_array %}
         {% assign combined_experience = experience | concat: volunteer | al_cv_sort_by_date %}
-        {% capture section_has_content %}{% include cv/has_content.liquid entries=combined_experience %}{% endcapture %}
-        {% assign section_has_content = section_has_content | strip %}
-        {% if section_has_content == 'true' %}
-          <a class="anchor" id="experience"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Experience</h3>
-            {% assign entries = combined_experience %}
-            {% include cv/experience.liquid %}
-          </div>
-        {% endif %}
 
         {% for section_pair in cv.sections %}
           {% assign section_title = section_pair[0] %}
           {% assign section_entries = section_pair[1] %}
-          {% if section_title == 'Experience' or section_title == 'Volunteer' %}{% continue %}{% endif %}
+          {% if section_title == 'Volunteer' %}{% continue %}{% endif %}
+
+          {% if section_title == 'Experience' %}
+            {% assign section_entries = combined_experience %}
+          {% endif %}
 
           {% capture section_has_content %}{% include cv/has_content.liquid entries=section_entries %}{% endcapture %}
           {% assign section_has_content = section_has_content | strip %}
@@ -84,6 +78,8 @@
               {% if section_title == 'Education' %}
                 {% assign entries = section_entries | al_cv_sort_by_date %}
                 {% include cv/education.liquid %}
+              {% elsif section_title == 'Experience' %}
+                {% include cv/experience.liquid %}
               {% elsif section_title == 'Awards' or section_title == 'Honors and Awards' or section_title == 'Research Grants' %}
                 {% include cv/awards.liquid %}
               {% elsif section_title == 'Publications' %}

@@ -198,7 +198,7 @@ let setPlotlyTheme = (theme) => {
   document.querySelectorAll(".plotly").forEach((elem) => {
     let jsonData = JSON.parse(elem.previousSibling.childNodes[0].innerHTML);
     if (theme === "dark") {
-      let darkLayout = { paper_bgcolor: "#19201d", plot_bgcolor: "#19201d", font: { color: "#e4eae6" } };
+      let darkLayout = { paper_bgcolor: "#181f18", plot_bgcolor: "#181f18", font: { color: "#e6ece6" } };
       jsonData.layout = { ...darkLayout, ...(jsonData.layout || {}) };
     }
     Plotly.relayout(elem, jsonData.layout || {});
@@ -278,7 +278,7 @@ let initTheme = () => {
 
 let getCalendarBgColor = () => {
   let theme = determineComputedTheme();
-  return theme === "dark" ? "19201d" : "fafaf8";
+  return theme === "dark" ? "181f18" : "f8f9f8";
 };
 
 let getCalendarUrl = (calendarId, timezone = "UTC") => {

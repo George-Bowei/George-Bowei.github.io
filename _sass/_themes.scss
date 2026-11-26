@@ -1,37 +1,40 @@
 /*******************************************************************************
- * Formal Academic Theme — Deep Forest / Botanical Green (WUR-inspired)
+ * Wageningen University & Research (WUR) Inspired Academic Palette
+ * Light primary: #004D00 (WUR Deep Green)
+ * Brand companion: #34B233 (Wageningen Green)
  ******************************************************************************/
 @use "variables" as v;
 
 :root {
   color-scheme: light;
-  --global-bg-color: #fafaf8;
-  --global-code-bg-color: #eff4f1;
-  --global-text-color: #1f2a24;
-  --global-text-color-light: #55645c;
-  --global-theme-color: #1b4d3e;
-  --global-hover-color: #13382d;
+  --global-bg-color: #f8f9f8;
+  --global-code-bg-color: #f0f5f0;
+  --global-text-color: #1f241f;
+  --global-text-color-light: #566156;
+  --global-theme-color: #004d00;
+  --global-hover-color: #003800;
   --global-hover-text-color: #ffffff;
-  --global-footer-bg-color: #f3f5f3;
-  --global-footer-text-color: #55645c;
-  --global-footer-link-color: #1b4d3e;
-  --global-distill-app-color: #55645c;
-  --global-divider-color: #dde3df;
+  --global-accent-green: #34b233;
+  --global-footer-bg-color: #f2f5f2;
+  --global-footer-text-color: #566156;
+  --global-footer-link-color: #004d00;
+  --global-distill-app-color: #566156;
+  --global-divider-color: #dde3dd;
   --global-card-bg-color: #ffffff;
-  --global-highlight-color: #8b3a2b;
-  --global-badge-bg: #eaf2ee;
-  --global-badge-border: #c5d9cf;
-  --global-badge-text: #164033;
-  --global-surface-subtle: #f3f6f4;
-  --global-back-to-top-bg-color: rgba(27, 77, 62, 0.88);
+  --global-highlight-color: #8a2c2c;
+  --global-badge-bg: #ebf4eb;
+  --global-badge-border: #c2dec2;
+  --global-badge-text: #004d00;
+  --global-surface-subtle: #f1f6f1;
+  --global-back-to-top-bg-color: rgba(0, 77, 0, 0.88);
   --global-back-to-top-text-color: #ffffff;
   --global-newsletter-bg-color: #ffffff;
-  --global-newsletter-text-color: #1f2a24;
+  --global-newsletter-text-color: #1f241f;
 
-  --global-tip-block: #1b4d3e;
-  --global-tip-block-bg: #eaf3ee;
-  --global-tip-block-text: #163d31;
-  --global-tip-block-title: #1b4d3e;
+  --global-tip-block: #004d00;
+  --global-tip-block-bg: #ebf4eb;
+  --global-tip-block-text: #0f360f;
+  --global-tip-block-title: #004d00;
   --global-warning-block: #b58900;
   --global-warning-block-bg: #fbf6e4;
   --global-warning-block-text: #5c4600;
@@ -75,33 +78,34 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #121715;
-  --global-code-bg-color: #1e2723;
-  --global-text-color: #e4eae6;
-  --global-text-color-light: #96a59d;
-  --global-theme-color: #6eb396;
-  --global-hover-color: #8cc9af;
-  --global-hover-text-color: #0f1714;
-  --global-footer-bg-color: #161c19;
-  --global-footer-text-color: #96a59d;
-  --global-footer-link-color: #6eb396;
-  --global-distill-app-color: #96a59d;
-  --global-divider-color: #2b3631;
-  --global-card-bg-color: #19201d;
+  --global-bg-color: #111611;
+  --global-code-bg-color: #1b241b;
+  --global-text-color: #e6ece6;
+  --global-text-color-light: #9aa89a;
+  --global-theme-color: #5cc95b;
+  --global-hover-color: #7ed87d;
+  --global-hover-text-color: #0d180d;
+  --global-accent-green: #34b233;
+  --global-footer-bg-color: #151b15;
+  --global-footer-text-color: #9aa89a;
+  --global-footer-link-color: #5cc95b;
+  --global-distill-app-color: #9aa89a;
+  --global-divider-color: #2a362a;
+  --global-card-bg-color: #181f18;
   --global-highlight-color: #d68a78;
-  --global-badge-bg: rgba(110, 179, 150, 0.14);
-  --global-badge-border: rgba(110, 179, 150, 0.3);
-  --global-badge-text: #9bd4bc;
-  --global-surface-subtle: #1d2522;
-  --global-back-to-top-bg-color: rgba(110, 179, 150, 0.88);
-  --global-back-to-top-text-color: #0f1714;
-  --global-newsletter-bg-color: #19201d;
-  --global-newsletter-text-color: #e4eae6;
+  --global-badge-bg: rgba(52, 178, 51, 0.14);
+  --global-badge-border: rgba(92, 201, 91, 0.32);
+  --global-badge-text: #8be08a;
+  --global-surface-subtle: #1c241c;
+  --global-back-to-top-bg-color: rgba(92, 201, 91, 0.88);
+  --global-back-to-top-text-color: #0d180d;
+  --global-newsletter-bg-color: #181f18;
+  --global-newsletter-text-color: #e6ece6;
 
-  --global-tip-block: #6eb396;
-  --global-tip-block-bg: #182b23;
-  --global-tip-block-text: #cde8dc;
-  --global-tip-block-title: #8cc9af;
+  --global-tip-block: #5cc95b;
+  --global-tip-block-bg: #172b17;
+  --global-tip-block-text: #cde8cd;
+  --global-tip-block-title: #7ed87d;
   --global-warning-block: #d4a72c;
   --global-warning-block-bg: #2c2410;
   --global-warning-block-text: #f3e2a9;
@@ -153,13 +157,4 @@ html[data-theme-setting="dark"] {
   #light-toggle-dark {
     display: inline-block;
   }
-}
-
-ninja-keys {
-  --ninja-accent-color: var(--global-theme-color);
-  --ninja-modal-background: var(--global-card-bg-color);
-  --ninja-text-color: var(--global-text-color);
-  --ninja-secondary-text-color: var(--global-text-color-light);
-  --ninja-selected-background: var(--global-surface-subtle);
-  --ninja-footer-background: var(--global-bg-color);
 }
